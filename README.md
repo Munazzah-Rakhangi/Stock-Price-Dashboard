@@ -50,9 +50,11 @@ If you change .env, restart the dev server.
 
 ## Available Scripts
 
-npm run dev       # start Vite dev server
-npm run build     # production build to /dist
-npm run preview   # serve the production build locally
+- npm run dev       # start Vite dev server
+
+- npm run build     # production build to /dist
+
+- npm run preview   # serve the production build locally
 
 ## Deploy
 
