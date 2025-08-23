@@ -5,15 +5,35 @@ Live stock quotes (table) + a simple price chart, built with **React + TypeScrip
 **Live Demo:** https://stock-price-dashboard-4hza2yhz9-munazzahs-projects-33374e46.vercel.app/  
 **Repository:** https://github.com/Munazzah-Rakhangi/Stock-Price-Dashboard
 
+## Features
 
-## CONFIGURATION
+- Responsive **table**: `symbol · price · change %` (color-coded)
+- **Sorting**: by symbol, price, or change %
+- **Auto-refresh**: every **30s** + manual **Refresh** button
+- **Add/Remove symbols**: persisted in `localStorage`
+- **Chart (bonus)**: last ~30 trading days (inline SVG; no chart libs)
+- **Dark mode**: toggle + persisted theme
+- **Status indicators**: Sandbox/Live badge (based on Finnhub key) & “Last updated”
+- **Friendly errors**: rate limits, CORS, missing keys, etc.
+
+---
+
+## Tech Stack
+
+- **React 18** + **TypeScript**
+- **Vite** (dev/build)
+- **Tailwind CSS** (`darkMode: 'class'`)
+- **APIs**: Finnhub (quotes + candles where allowed), Alpha Vantage (candles fallback)
+
+
+## Configuration
 
 * Tailwind dark mode: enabled via darkMode: 'class' in tailwind.config.js
 * Fonts: Inter via Google Fonts (linked in index.html)
 * Persistence: symbols stored under localStorage key symbols\:v1
 * Theme: persisted under localStorage key theme (dark or light)
 
-## ENVIRONMENT VARIABLES
+## Environment Variables
 
 Create a .env file in the project root (same folder as package.json).
 This file is ignored by Git (see .gitignore).
@@ -28,13 +48,13 @@ cp .env.example .env
 Important: Vite only exposes variables that start with VITE\_.
 If you change .env, restart the dev server.
 
-## AVAILABLE SCRIPTS
+## Available Scripts
 
 npm run dev       # start Vite dev server
 npm run build     # production build to /dist
 npm run preview   # serve the production build locally
 
-## DEPLOY
+## Deploy
 
 Vercel (recommended)
 
@@ -50,7 +70,7 @@ Vercel (recommended)
 7. If you add/change env vars later, go to Deployments and click Redeploy.
 
 
-## PROJECT STRUCTURE
+## Project Structure
 
 src/
 App.tsx          # UI, data fetching, state, inline SVG chart
@@ -64,7 +84,7 @@ postcss.config.js
 vite.config.ts
 README.md
 
-## MANUAL TEST CHECKLIST
+## Manual Test Checklist
 
 * Default symbols (AAPL, MSFT, GOOGL, AMZN, TSLA) load into the table
 * Add a symbol (e.g., NVDA) → appears and persists after reload
@@ -74,7 +94,7 @@ README.md
 * Toggle dark mode
 * Disconnect network / remove keys → helpful error messages appear
 
-## TROUBLESHOOTING
+## Troubleshooting
 
 Empty table / “No symbols yet” on deploy
 
